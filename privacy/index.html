@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawType 隱私權政策 · CatzSoftware</title>
+<meta name="description" content="PawType 注音輸入法與本網站怎麼處理你的資料。">
+<meta name="theme-color" content="#0d0918">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../" aria-label="PawType 首頁"><img src="../icon.svg" alt="" width="34" height="34">PawType</a>
+    <nav aria-label="頁首連結">
+      <a href="../terms/">服務條款</a>
+      <a class="top-link" href="../#get">下載</a>
+      <span class="lang" role="group" aria-label="語言">
+        <button type="button" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+  <main class="doc">
+    <h1>PawType 隱私權政策</h1>
+    <p>PawType 輸入法不連網，也不需要帳號。你按的鍵、轉出的中文、選字與學習都在你的電腦上處理，不會傳給 CodingCatz 或任何第三方。</p>
+    <p data-i18n-html>為了讓選字越用越準，PawType 會把你選過的詞，以及它前面的那個詞，記在使用者詞庫 <code>user.csv</code>。快捷文字本的內容是你自己存進去的文字。這些檔案放在你的使用者資料夾裡，由你管理；你可以把使用者詞庫改放到自己的同步資料夾，PawType 不會替你上傳。</p>
+    <p data-i18n-html>Windows 版另外有兩份只留在本機的記錄。輸入錯誤統計 <code>ux.tsv</code> 用來看哪種錯最常發生：它記下組不成音的那幾個鍵、在選字窗選的詞與原本排第一的詞、所在的程式名稱，以及引擎回應的時間；其餘打的字、轉出的中文與送出的內容都不記，只記字數。診斷記錄 <code>PawType.log</code> 平常只記啟用、連線與錯誤，不記打字內容；只有你自己開啟按鍵記錄時，才會寫入每個鍵的處理過程。</p>
+    <p>刪除這些檔案就會清除對應的資料。解除安裝會移除程式；使用者詞庫與記錄留在你的使用者資料夾，要不要刪由你決定。</p>
+    <p data-i18n-html>本網站在你同意後才使用 Google Analytics 統計瀏覽人數與來源。同意後會在瀏覽器存放 Cookie，記錄造訪的頁面、來源網站、裝置類型與大略地區，不記錄姓名或電子郵件；沒有同意或選擇拒絕時不載入 Google Analytics，也不存放這些 Cookie。這只涉及網站，PawType 輸入法不使用 Google Analytics。你可以隨時從頁尾的「Cookie 設定」改變選擇，或安裝 <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics 停用外掛</a>。</p>
+    <p>開啟首頁時，你的瀏覽器會向 GitHub 查詢最新版本，用來填入下載連結；下載檔也由 GitHub 提供。GitHub 會依它自己的隱私權政策處理這些連線。</p>
+    <p>隱私問題可寄至 catz.software@gmail.com。</p>
+  </main>
+  <footer>
+    <span>PawType · CodingCatz 製作</span>
+    <nav aria-label="頁尾連結">
+      <a href="../">首頁</a>
+      <a href="../terms/">服務條款</a>
+      <a href="https://github.com/CatzSoftware">CatzSoftware</a>
+    </nav>
+  </footer>
+</div>
+<script src="../i18n.js"></script>
+<script src="../analytics.js"></script>
+</body>
+</html>

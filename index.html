@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawType 注音輸入法 · CatzSoftware</title>
+<meta name="description" content="PawType：不用切換中英的注音輸入法。一直用英文打字，打到聲調鍵就變中文；打錯自動修正、轉錯一鍵還原、專業詞庫即時切換。">
+<meta name="theme-color" content="#0d0918">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <main>
+  <div class="block block-hero">
+  <header class="top">
+    <a class="brand" href="./" aria-label="PawType 首頁"><img src="./icon.svg" alt="" width="34" height="34">PawType</a>
+    <nav aria-label="頁首連結">
+      <a href="./privacy/">隱私權政策</a>
+      <a href="./terms/">服務條款</a>
+      <a class="top-link" href="#get">下載</a>
+      <span class="lang" role="group" aria-label="語言">
+        <button type="button" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+
+    <div class="hero">
+      <div>
+        <h1 data-i18n-html>中英混打，<br><em>不用再切換</em>。</h1>
+        <p>PawType 是給注音使用者的輸入法：一直用英文打字，打到聲調鍵，那一段注音就變成中文。寫程式、回訊息、中英夾雜的筆記，Shift 再也不用按來按去。</p>
+        <div class="cta">
+          <a class="btn btn-primary" id="hero-download" href="https://github.com/CatzSoftware/PawType-Releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 4h18v13H3zm2 2v9h14V6zM8 19h8v2H8z"/></svg>
+            <span>下載 PawType</span>
+          </a>
+          <a class="btn btn-ghost" href="#core">看看能做什麼</a>
+        </div>
+        <p class="platforms">Windows x64 · macOS 11 以上</p>
+      </div>
+
+      <div class="stage" aria-label="打字示範">
+        <div class="stage-bar"><b></b><b></b><b></b><span>任何程式的輸入框</span></div>
+        <div class="stage-body">
+          <div class="lane">
+            <span class="lane-label">你按的鍵</span>
+            <div class="keys" id="demo-keys" lang="zh-Hant">fix bug <span class="zy">y94hk4u h4</span></div>
+          </div>
+          <div class="lane">
+            <span class="lane-label">畫面上</span>
+            <div class="screen" id="demo-screen" lang="zh-Hant">fix bug <span class="cn">再測一次</span><span class="caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <div class="stage-foot" data-i18n-html>英文照常出現；注音打到聲調鍵（<kbd>3</kbd> <kbd>4</kbd> <kbd>6</kbd> <kbd>7</kbd> 或空白）才轉中文。</div>
+      </div>
+    </div>
+  </div>
+
+    <section class="block" id="core" aria-labelledby="core-title">
+      <div class="sec-head">
+        <h2 id="core-title">打錯、轉錯，都不用重打</h2>
+        <p>打字最煩的不是打不快，是打錯之後要一個鍵一個鍵退回去。PawType 把這件事接手了。</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="row-text">
+            <h3>注音順序打反，自動排回來</h3>
+            <p>把介音打在聲母前面、多按了一個鍵，按下聲調時 PawType 會自己排回正確的音。猜錯了？馬上按一下 Backspace 就退回你原本打的樣子。</p>
+          </div>
+          <dl class="demo">
+            <div class="step"><dt>你打的</dt><dd data-i18n-html><span class="zy" lang="zh-Hant">ㄧㄐㄝˊ</span>（順序反了）</dd></div>
+            <div class="step"><dt>排回</dt><dd lang="zh-Hant"><span class="zy">ㄐㄧㄝˊ</span></dd></div>
+            <div class="step"><dt>畫面上</dt><dd class="cn" lang="zh-Hant"><span class="ok">節</span></dd></div>
+          </dl>
+        </div>
+        <div class="row">
+          <div class="row-text">
+            <h3>組不成音的，一整塊刪掉</h3>
+            <p>打到不可能的注音組合，PawType 當下就把它標成一塊。一次 Backspace 整塊消失，不用盯著一串亂碼慢慢退。</p>
+          </div>
+          <dl class="demo">
+            <div class="step"><dt>你打的</dt><dd lang="zh-Hant">你<span class="bad">ki3</span></dd></div>
+            <div class="step"><dt>按一次</dt><dd><kbd>Backspace</kbd></dd></div>
+            <div class="step"><dt>畫面上</dt><dd class="cn" lang="zh-Hant">你</dd></div>
+          </dl>
+        </div>
+        <div class="row">
+          <div class="row-text">
+            <h3>英文被轉成中文？一鍵還原</h3>
+            <p>英文單字剛好長得像注音、被轉成了中文，按 Shift 或 Esc 立刻變回你打的英文，繼續往下打。</p>
+          </div>
+          <dl class="demo">
+            <div class="step"><dt>你打的</dt><dd lang="zh-Hant"><span class="zy">su3</span></dd></div>
+            <div class="step"><dt>被轉成</dt><dd class="cn" lang="zh-Hant"><span class="ok">你</span></dd></div>
+            <div class="step"><dt>按 Shift</dt><dd lang="zh-Hant">su3</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="pro-title">
+      <div class="domain">
+        <div>
+          <h2 id="pro-title">你的行業用語，排在最前面</h2>
+          <p>同一組注音，工程師要的字和一般人不一樣。切到「軟體開發」詞庫，介面、建置、執行緒這些詞就排在同音字前面；平常打字用「個人」，它會記住你的選字習慣；專業詞庫則照詞表、不被個人習慣打亂。所有程式立刻生效，不用重開。</p>
+          <div class="switch" role="group" aria-label="選擇詞庫">
+            <button type="button" data-domain="general" aria-pressed="false">個人</button>
+            <button type="button" data-domain="software" aria-pressed="true">軟體開發</button>
+          </div>
+          <p class="hint" data-i18n-html>輸入時先按 <kbd>`</kbd> 再按 <kbd>Tab</kbd> 切換。首發附「軟體開發」與「課程教學」，更多職業類別陸續加入。</p>
+        </div>
+        <table class="pairs">
+          <thead><tr><th scope="col">打的注音</th><th scope="col">轉出來</th></tr></thead>
+          <tbody>
+            <tr><td class="zy" lang="zh-Hant">ㄐㄧㄝˋ ㄇㄧㄢˋ</td><td lang="zh-Hant" class="out pro" data-general="界面" data-software="介面">介面</td></tr>
+            <tr><td class="zy" lang="zh-Hant">ㄒㄧㄥˊ ㄔㄥˊ</td><td lang="zh-Hant" class="out pro" data-general="形成" data-software="行程">行程</td></tr>
+            <tr><td class="zy" lang="zh-Hant">ㄐㄧㄢˋ ㄓˋ</td><td lang="zh-Hant" class="out pro" data-general="建制" data-software="建置">建置</td></tr>
+            <tr><td class="zy" lang="zh-Hant">ㄨㄟˊ ㄉㄨˊ</td><td lang="zh-Hant" class="out pro" data-general="唯獨" data-software="唯讀">唯讀</td></tr>
+            <tr><td class="zy" lang="zh-Hant">ㄓㄨˇ ㄐㄧㄢˋ</td><td lang="zh-Hant" class="out pro" data-general="主見" data-software="主鍵">主鍵</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block block-more" aria-labelledby="more-title">
+      <div class="sec-head">
+        <h2 id="more-title">還有這些，讓每天的打字少一點摩擦</h2>
+      </div>
+      <dl class="plain">
+        <div><dt>越用越懂你</dt><dd>記住你選過的字，也記住你在哪個詞後面選了什麼；同一個音在不同上下文會先出不同的字。</dd></div>
+        <div><dt>快捷文字本</dt><dd data-i18n-html>先按 <kbd>`</kbd> 再按空白，叫出自己存的信箱、地址、簽名，挑一個就貼上。</dd></div>
+        <div><dt>全形標點順手打</dt><dd data-i18n-html><kbd>`</kbd><kbd>,</kbd> 是「，」、<kbd>`</kbd><kbd>[</kbd> 是「「」；箭頭、星號、括號按鍵形狀分組，數字鍵直接挑。</dd></div>
+        <div><dt>整句一起轉</dt><dd>依整句前後文選字，不是一個字一個字猜；詞頻來自大量文本統計，口語用法也排得對。</dd></div>
+        <div><dt>大量英文時暫停中文</dt><dd>Caps Lock 開著時完全不轉中文，貼程式碼、打指令都不受干擾。</dd></div>
+        <div><dt>選字窗看得出常用度</dt><dd>候選字依常用程度由深到淺上色，一眼就知道哪個最常用。</dd></div>
+      </dl>
+      <div class="trust-wrap" role="region" aria-labelledby="trust-title">
+      <h2 id="trust-title" class="sr-only">放心用</h2>
+      <div class="trust">
+        <div><strong>不連網</strong><p>選字、學習全在你的電腦上完成，打的字不會上傳到任何地方。</p></div>
+        <div><strong>反應即時</strong><p>一般按鍵在幾十微秒內處理完，打再快也跟得上。</p></div>
+        <div><strong>Windows 與 macOS</strong><p>兩個平台一樣的打法；自訂詞庫可以放進同步資料夾，換電腦也一樣順手。</p></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="block block-end" id="get" aria-labelledby="get-title">
+      <div class="get">
+        <img class="big" src="./icon.svg" alt="" width="72" height="72">
+        <h2 id="get-title">下載 PawType</h2>
+        <p id="get-note">只下載自己平台的那一個檔就好。選字與學習都在你的電腦上完成，安裝後不需要連網。</p>
+        <table class="grid-table" id="platforms">
+          <thead><tr><th scope="col">平台</th><th scope="col">系統需求</th><th scope="col">檔案</th></tr></thead>
+          <tbody>
+            <tr data-platform="windows"><td>Windows</td><td>x64</td><td data-i18n-html><a data-asset="windows">.zip</a>（解壓縮後執行 <code>install.cmd</code>）</td></tr>
+            <tr data-platform="mac"><td>macOS</td><td>macOS 11 以上</td><td><a data-asset="mac">.zip</a></td></tr>
+          </tbody>
+        </table>
+        <div class="cta">
+          <a class="btn btn-primary" id="get-download" href="https://github.com/CatzSoftware/PawType-Releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 4h18v13H3zm2 2v9h14V6zM8 19h8v2H8z"/></svg>
+            <span>前往下載頁</span>
+          </a>
+        </div>
+        <p class="note"><span id="release-version"></span><a id="release-link" href="https://github.com/CatzSoftware/PawType-Releases/releases/latest">到 GitHub 發布頁看所有檔案</a></p>
+      </div>
+      <footer>
+        <span>PawType · CodingCatz 製作</span>
+        <nav aria-label="頁尾連結">
+          <a href="./privacy/">隱私權政策</a>
+          <a href="./terms/">服務條款</a>
+          <a href="https://github.com/CatzSoftware">CatzSoftware</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<script src="./i18n.js"></script>
+<script src="./analytics.js"></script>
+<script>
+  // 依訪客的電腦標出對應的下載列，並把主按鈕的字與圖示換成那個平台
+  (function () {
+    // 回傳 'windows' 或 'mac'；判斷不出來，或那台裝置沒有可用的版本時回傳 null
+    // 沒有可用版本的裝置先排除：iPad 也自稱 Macintosh（差別在它有多點觸控）
+    function detectPlatform(userAgent, maxTouchPoints) {
+      if (/Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(userAgent)) return null;
+      if (/Windows/i.test(userAgent)) return 'windows';
+      if (/Macintosh|Mac OS X/i.test(userAgent)) return maxTouchPoints > 1 ? null : 'mac';
+      return null;
+    }
+
+    var names = { windows: 'Windows', mac: 'macOS' };
+    var icons = {
+      windows: 'M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z',
+      mac: 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2M14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4'
+    };
+    // 發布檔的檔名把版號放在最後（PawType-windows-v1.0.0.zip），所以用「平台 … 副檔名」配對
+    var patterns = { windows: /windows[^/]*\.(zip|exe|msi)$/i, mac: /mac(os)?[^/]*\.(zip|dmg|pkg)$/i };
+
+    var platform = detectPlatform(navigator.userAgent, navigator.maxTouchPoints || 0);
+    var heroButton = document.getElementById('hero-download');
+    var getButton = document.getElementById('get-download');
+    if (platform) {
+      var row = document.querySelector('#platforms [data-platform="' + platform + '"]');
+      row.classList.add('mine');
+      var mark = document.createElement('span');
+      mark.className = 'you';
+      mark.textContent = t('你的電腦');
+      row.cells[0].appendChild(mark);
+      heroButton.querySelector('span').textContent = t('下載 {0} 版', [names[platform]]);
+      [heroButton, getButton].forEach(function (button) {
+        var path = button.querySelector('path');
+        path.setAttribute('d', icons[platform]);
+        path.removeAttribute('fill-rule');
+      });
+    }
+
+    // 問 GitHub 最新版有哪些檔，把連結換成直接下載；問不到或配不到時什麼都不改，連結維持指向發布頁
+    fetch('https://api.github.com/repos/CatzSoftware/PawType-Releases/releases/latest')
+      .then(function (response) {
+        // 404 代表還沒有任何正式發布：沒有檔可給，改成說明即將推出，也不留指向空發布頁的連結
+        if (response.status === 404) {
+          heroButton.querySelector('span').textContent = t('即將推出');
+          heroButton.href = '#get';
+          getButton.parentNode.hidden = true;
+          document.getElementById('get-title').textContent = t('正式版即將推出');
+          document.getElementById('get-note').textContent = t('PawType 正在做正式版前的最後調整。完成後會在這裡提供 Windows 與 macOS 的安裝檔。');
+          document.getElementById('release-link').hidden = true;
+          return null;
+        }
+        if (!response.ok) throw new Error('GitHub API ' + response.status);
+        return response.json();
+      })
+      .then(function (release) {
+        if (!release) return;
+        var urls = {};
+        Object.keys(patterns).forEach(function (key) {
+          var match = release.assets.filter(function (asset) { return patterns[key].test(asset.name); })[0];
+          if (match) urls[key] = match.browser_download_url;
+        });
+        var linked = 0;
+        document.querySelectorAll('#platforms a[data-asset]').forEach(function (link) {
+          if (!urls[link.dataset.asset]) return;
+          link.href = urls[link.dataset.asset];
+          linked += 1;
+        });
+        if (!linked) return;
+
+        var version = String(release.tag_name || '').replace(/^\D*/, '');
+        if (version) document.getElementById('release-version').textContent = t('目前版本 {0} · ', [version]);
+
+        var direct = platform ? urls[platform] : null;
+        if (direct) {
+          heroButton.href = direct;
+          getButton.href = direct;
+          getButton.querySelector('span').textContent = t('下載 {0} 版', [names[platform]]);
+        } else {
+          // 判斷不出平台時，主按鈕帶到下方的表格讓訪客自己挑；表格已經能直接下載，收尾的按鈕就不需要了
+          heroButton.href = '#get';
+          getButton.parentNode.hidden = true;
+        }
+      })
+      .catch(function () {});
+  })();
+
+  // 詞庫切換：表格裡的結果換成那個詞庫會轉出來的字
+  (function () {
+    var buttons = document.querySelectorAll('.switch button');
+    var outs = document.querySelectorAll('.pairs .out');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var domain = button.dataset.domain;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        outs.forEach(function (cell) {
+          cell.textContent = cell.dataset[domain];
+          cell.classList.toggle('pro', domain === 'software');
+        });
+      });
+    });
+  })();
+
+  // 打字示範：預設就顯示完整結果；允許動畫時才逐鍵重播
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var keysEl = document.getElementById('demo-keys');
+    var screenEl = document.getElementById('demo-screen');
+    var scenes = [
+      { en: 'fix bug ', zy: ['y94', 'hk4', 'u ', 'h4'], cn: ['再', '測', '一', '次'] },
+      { en: '', zy: ['su3', 'cl3'], cn: ['你', '好'] },
+      { en: 'README ', zy: ['vu,3', 'cl3'], cn: ['寫', '好'] }
+    ];
+    var caret = '<span class="caret" aria-hidden="true"></span>';
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    async function play(scene) {
+      var typedEn = '', typedZy = '', doneCn = '', pending = '';
+      for (var c of scene.en) {
+        typedEn += c;
+        keysEl.innerHTML = esc(typedEn);
+        screenEl.innerHTML = esc(typedEn) + caret;
+        await wait(70);
+      }
+      for (var i = 0; i < scene.zy.length; i++) {
+        pending = '';
+        for (var k of scene.zy[i]) {
+          typedZy += k;
+          pending += k;
+          keysEl.innerHTML = esc(typedEn) + '<span class="zy">' + esc(typedZy) + '</span>';
+          var isTone = k === ' ' || '3467'.indexOf(k) >= 0;
+          if (isTone) {
+            doneCn += scene.cn[i];
+            pending = '';
+          }
+          screenEl.innerHTML = esc(typedEn) + '<span class="cn">' + esc(doneCn) + '</span>' + esc(pending) + caret;
+          await wait(isTone ? 260 : 110);
+        }
+      }
+      await wait(2200);
+    }
+    async function loop() {
+      await wait(1600);
+      for (;;) {
+        for (var s of scenes) {
+          if (document.hidden) { await wait(1000); continue; }
+          await play(s);
+        }
+      }
+    }
+    loop();
+  })();
+
+  // 電腦一屏一塊：滾輪或觸控板滑一次、翻頁鍵按一次，就平滑捲到相鄰的那一塊
+  (function () {
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
+    var desktop = window.matchMedia('(min-width: 901px) and (min-height: 640px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var busy = false;   // 正在捲往目標塊
+    var spent = false;  // 這一次手勢已經翻過一塊
+    var lastWheel = -Infinity;
+
+    function topOf(el) { return el.getBoundingClientRect().top + window.scrollY; }
+
+    // 回傳要捲去的位置；目前這塊比一屏高、還沒看完時回傳 null，交給瀏覽器照常捲
+    function targetFor(dir) {
+      var mid = window.scrollY + window.innerHeight / 2;
+      var i = 0;
+      blocks.forEach(function (b, k) { if (topOf(b) <= mid) i = k; });
+      var rect = blocks[i].getBoundingClientRect();
+      if (dir > 0 && rect.bottom > window.innerHeight + 2) return null;
+      if (dir < 0 && rect.top < -2) return null;
+      var next = blocks[i + dir];
+      return next ? topOf(next) : null;
+    }
+
+    function go(top) {
+      busy = true;
+      window.scrollTo({ top: top, behavior: reduce.matches ? 'auto' : 'smooth' });
+      var done = function () { busy = false; window.removeEventListener('scrollend', done); };
+      window.addEventListener('scrollend', done);
+      setTimeout(done, 1000);  // 不支援 scrollend 的瀏覽器
+    }
+
+    // 觸控板放開後還會送出一長串慣性事件，滾動量一路變小；
+    // 停頓夠久、換方向、或滾動量突然變大，才算使用者又出手了一次
+    var lastDelta = 0;
+    function startsNewGesture(gapMs, deltaY) {
+      var flipped = deltaY * lastDelta < 0;
+      var surged = Math.abs(deltaY) > Math.abs(lastDelta) * 1.5 + 4;
+      lastDelta = deltaY;
+      return gapMs > 200 || flipped || surged;
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (!desktop.matches || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var gap = e.timeStamp - lastWheel;
+      lastWheel = e.timeStamp;
+      // 捲動途中觸控板起手的加速段也會判成新手勢，只在停穩後才重新開放翻頁
+      if (startsNewGesture(gap, e.deltaY) && !busy) spent = false;
+      var dir = e.deltaY > 0 ? 1 : -1;
+      if (busy || spent) { e.preventDefault(); return; }
+      var top = targetFor(dir);
+      if (top === null) return;
+      e.preventDefault();
+      spent = true;
+      go(top);
+    }, { passive: false });
+
+    var keys = { PageDown: 1, PageUp: -1, ArrowDown: 1, ArrowUp: -1, ' ': 1 };
+    window.addEventListener('keydown', function (e) {
+      if (!desktop.matches || !(e.key in keys) || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest('input, textarea, select, button, [contenteditable]')) return;
+      var dir = e.key === ' ' && e.shiftKey ? -1 : keys[e.key];
+      if (busy) { e.preventDefault(); return; }
+      var top = targetFor(dir);
+      if (top === null) return;
+      e.preventDefault();
+      go(top);
+    });
+  })();
+</script>
+</body>
+</html>
